@@ -1,15 +1,24 @@
 Gujarati Shorts Kit includes or builds on the following:
 
 - Lemo-Opuscar by Lemomo (LemoLab) — https://github.com/lemomo-ai/lemo-opuscar
-  MIT License (code). gskit/tts.py follows the caching / retry / silence-trim approach of its core/tts/tts_zh.py.
+  Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab. MIT License (code). Changes were made (see each file's header).
+  * styles/shadow-puppet/: engine from the Shadow Puppetry style (carve.js, gl.js, puppets.js, props*.js), adapted for
+    Gujarati vertical shorts; main.js rewritten to read gskit timelines.
+  * styles/crayon-world/engine/: from the Crayon World 3D style by 2nd1st (LEOYUN, https://github.com/2nd1st), contributed to
+    Lemo-Opuscar; made vertical, text drawn word by word for Gujarati. film.js is new.
+  * styles/engraving/engine/: from the Copperplate Engraving style, unchanged. film.js and subjects.js are new.
+  * styles/lib.js: core/lib.js, unchanged. render/render.mjs follows core/render's page contract and browser flags.
+  * gskit/tts.py follows the caching / retry / silence-trim approach of core/tts/tts_zh.py.
+  Lemo-Opuscar's docs (STYLE.md, DEMO.md, guides; CC BY-NC 4.0) are NOT included; docs/style-catalogue.md links to them.
 
-- Noto Serif Gujarati (The Noto Project Authors) and Kumar One (Indian Type Foundry) — SIL Open Font License 1.1.
-  Files and license texts: video/public/meldi/fonts/
+- Noto Serif Gujarati (The Noto Project Authors), Kumar One (Indian Type Foundry), Baloo Bhai 2 (The Baloo 2 Project Authors),
+  Farsan (Pooja Saxena), Rasa (The Yrsa-Rasa Project Authors) — SIL Open Font License 1.1.
+  Files and license texts: styles/fonts/ and video/public/meldi/fonts/
 
 Third-party services and packages, not bundled, with their own terms:
 - edge-tts (GPL-3.0, installed via pip) uses Microsoft Edge's online read-aloud voices; Microsoft's terms apply.
 - Remotion (video/) — Remotion License: free for individuals and companies of up to 3 people; see https://www.remotion.dev/license
-- three.js, React — MIT.
+- three.js, React — MIT. playwright-core — Apache-2.0 (installed by npm, drives headless Chromium for rendering).
 
 The example series text in examples/meldi-maa/ retells public folk legends; temple and person names belong to
 their owners, and this project is not affiliated with any temple or trust.

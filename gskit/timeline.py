@@ -49,7 +49,7 @@ def build(episode, dur):
         "n": episode["n"], "title": episode.get("title"), "next": episode.get("next"), "plaque": episode.get("plaque"),
         "tag": episode.get("tag"), "series": episode.get("series"), "dur": total,
         "lines": [{"id": l["id"], "s": l["s"], "v": l.get("v", ""), "t": l["t"], "d": l["d"], "text": l["text"],
-                   "beats": l.get("beats", []), "verse": bool(l.get("verse")), "mood": l.get("mood")} for l in lines],
+                   "beats": l.get("beats", []), "verse": bool(l.get("verse")), "mood": l.get("mood"), "scene": l.get("scene")} for l in lines],
         "shots": [{"t": s["t"], "d": s["d"], "s": s["s"], "v": s["v"]} for s in shots],
     }
 

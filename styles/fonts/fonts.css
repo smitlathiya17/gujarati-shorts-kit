@@ -1,0 +1,7 @@
+/* Gujarati fonts for the style pages. All SIL OFL 1.1 — license texts in this folder. */
+@font-face { font-family: "Noto Serif Gujarati"; src: url("NotoSerifGujarati.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Kumar One"; src: url("KumarOne-Regular.ttf"); }
+@font-face { font-family: "Baloo Bhai 2"; src: url("BalooBhai2.ttf"); font-weight: 400 800; }
+@font-face { font-family: "Farsan"; src: url("Farsan-Regular.ttf"); }
+@font-face { font-family: "Rasa"; src: url("Rasa.ttf"); font-weight: 300 700; }
+@font-face { font-family: "Rasa"; src: url("Rasa-Italic.ttf"); font-weight: 300 700; font-style: italic; }

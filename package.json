@@ -1,0 +1,14 @@
+{
+  "name": "gujarati-shorts-kit",
+  "private": true,
+  "type": "module",
+  "description": "Renderer for the Gujarati style templates in styles/ (the 3D Remotion renderer in video/ has its own package.json)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup-browser": "node node_modules/playwright-core/cli.js install chromium-headless-shell"
+  },
+  "dependencies": {
+    "playwright-core": "1.63.0",
+    "three": "0.170.0"
+  }
+}

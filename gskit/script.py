@@ -6,6 +6,11 @@ import os
 
 from .gujarati import num_word, risky_phrases, is_gujarati, word_count, BELIEF_MARKERS
 
+# Scenes the 2D styles draw (styles/common.js SCENES + each style's extras); see docs/07-styles.md
+SCENES = {"village", "field", "temple", "deity", "people", "king", "journey", "festival", "night", "battle", "sage"}
+EXTRA_SCENES = {"fort", "stepwell", "ship", "scroll", "shrine", "devotee", "meldi", "vahans", "grandma", "shadow", "tapas", "heaven", "pray",
+                "carcass", "birth", "slay", "flowers", "items", "crown", "sorcery", "diyas", "garba", "map", "pilgrims", "seva", "aarti"}
+
 DEFAULTS = {
     "voice": "gu-IN-NiranjanNeural",
     "rate": "+8%",
@@ -128,6 +133,9 @@ def check(series):
                 probs.append(("warn", f"{tag} '{t[:30]}…': {word_count(t)} words; split long lines (subtitles get crowded)"))
             for w in risky_phrases(t):
                 probs.append(("error", f"{tag}: '{w}' sounds like a promise/claim; tell it as belief or remove it"))
+            sc = l.get("scene")
+            if sc and sc not in SCENES and sc not in EXTRA_SCENES:
+                probs.append(("warn", f"{tag}: scene '{sc}' is not drawn by any style (see docs/07-styles.md)"))
             for w in l.get("beatAt", []):
                 if w not in t:
                     probs.append(("error", f"{tag}: beatAt word '{w}' not found in its line"))
