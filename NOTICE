@@ -1,0 +1,15 @@
+Gujarati Shorts Kit includes or builds on the following:
+
+- Lemo-Opuscar by Lemomo (LemoLab) — https://github.com/lemomo-ai/lemo-opuscar
+  MIT License (code). gskit/tts.py follows the caching / retry / silence-trim approach of its core/tts/tts_zh.py.
+
+- Noto Serif Gujarati (The Noto Project Authors) and Kumar One (Indian Type Foundry) — SIL Open Font License 1.1.
+  Files and license texts: video/public/meldi/fonts/
+
+Third-party services and packages, not bundled, with their own terms:
+- edge-tts (GPL-3.0, installed via pip) uses Microsoft Edge's online read-aloud voices; Microsoft's terms apply.
+- Remotion (video/) — Remotion License: free for individuals and companies of up to 3 people; see https://www.remotion.dev/license
+- three.js, React — MIT.
+
+The example series text in examples/meldi-maa/ retells public folk legends; temple and person names belong to
+their owners, and this project is not affiliated with any temple or trust.

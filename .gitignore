@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+out/
+*.wav
+*.mp3
+*.mp4
+!video/public/meldi/fonts/*
