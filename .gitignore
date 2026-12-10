@@ -6,4 +6,9 @@ out/
 *.wav
 *.mp3
 *.mp4
+node_modules/
+stills/
+*.jpg
 !video/public/meldi/fonts/*
+
+!docs/img/*.jpg

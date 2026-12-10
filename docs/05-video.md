@@ -2,6 +2,8 @@
 
 Have `mix.wav` + `subs.srt`? You can already make a reel in any editor (CapCut, DaVinci Resolve, Kdenlive): drop the mix, cut images/clips at the shot times in `timeline.json`, import the SRT.
 
+For a ready-made look from your script alone, use one of the three 2D styles: `python -m gskit render … --style shadow-puppet | crayon-world | engraving` (see [07-styles.md](07-styles.md)).
+
 This repo also ships the **3D cartoon renderer** used for the 20 example reels: Remotion + three.js, 2D ink-outlined character cards in painted 3D sets, gliding cameras, depth of field, Gujarati title/plaque/subtitle cards. Everything is code; there are no video assets to buy.
 
 ## Run it

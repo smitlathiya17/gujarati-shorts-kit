@@ -46,8 +46,32 @@ class Pipeline(unittest.TestCase):
             self.assertEqual(sc.shape[1], 2)
             self.assertLess(np.abs(sc).max(), 0.9); self.assertGreater(np.abs(sc).max(), 0.01)
 
+    def test_scene_reaches_timeline(self):
+        ep = self.series["episodes"][0]
+        built = S.build_episode(self.series, ep)
+        tl = T.build(built, {l["id"]: 3.0 for l in built["lines"]})
+        self.assertEqual(tl["lines"][0]["scene"], ep["lines"][0]["scene"])
+
+    def test_styles_exist(self):
+        for st in ("shadow-puppet", "crayon-world", "engraving"):
+            self.assertTrue(os.path.exists(os.path.join(ROOT, "styles", st, "index.html")))
+
     def test_beats(self):
         self.assertEqual(S.beats_from_words("એક બે ત્રણ", ["એક"]), [0.02])
+
+
+@unittest.skipUnless(os.environ.get("GSKIT_RENDER_TESTS"), "set GSKIT_RENDER_TESTS=1 to render stills (needs npm install + network for TTS)")
+class RenderStills(unittest.TestCase):
+    def test_every_style_renders_a_still(self):
+        import shutil, subprocess, sys
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copy(os.path.join(ROOT, "templates", "series.template.json"), os.path.join(d, "series.json"))
+            run = lambda *a: subprocess.run([sys.executable, "-m", "gskit", *a], cwd=ROOT, check=True)
+            run("audio", os.path.join(d, "series.json"))
+            for st in ("shadow-puppet", "crayon-world", "engraving"):
+                run("render", os.path.join(d, "series.json"), "--style", st, "--stills", "9")
+                self.assertTrue(os.path.exists(os.path.join(d, "out", "ep01", "stills", f"{st}_9.0.jpg")) or
+                                os.path.exists(os.path.join(d, "out", "ep01", "stills", f"{st}_9.jpg")))
 
 
 if __name__ == "__main__":
